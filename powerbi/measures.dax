@@ -1,0 +1,37 @@
+// Chitrang | Activity table | Add one measure at a time
+
+// Mean diabetes • display: 0.00% • full sample: 0.111682
+Mean diabetes = AVERAGE(Activity[Diabetes])
+
+// Mean obesity • display: 0.00% • full sample: 0.376273
+Mean obesity = AVERAGE(Activity[Obesity])
+
+// Mean hypertension • display: 0.00% • full sample: 0.335375
+Mean hypertension = AVERAGE(Activity[Hypertension])
+
+// Mean inactivity • display: 0.00% • full sample: 0.270188
+Mean inactivity = AVERAGE(Activity[Inactivity])
+
+// Counties • display: #,0 • full sample: 2,956.000000
+Counties = COUNTROWS(Activity)
+
+// Resident count • display: #,0 • full sample: 317,427,015.000000
+Resident count = SUM(Activity[Residents])
+
+// Median diabetes • display: 0.00% • full sample: 0.107000
+Median diabetes = MEDIAN(Activity[Diabetes])
+
+// Mean interval width • display: 0.00% • full sample: 0.032421
+Mean interval width = AVERAGE(Activity[Width])
+
+// States and DC • display: #,0 • full sample: 49.000000
+States and DC = DISTINCTCOUNT(Activity[State])
+
+// Lowest diabetes • display: 0.00% • full sample: 0.060000
+Lowest diabetes = MIN(Activity[Diabetes])
+
+// Highest diabetes • display: 0.00% • full sample: 0.238000
+Highest diabetes = MAX(Activity[Diabetes])
+
+// Median population • display: #,0 • full sample: 25,799.500000
+Median population = MEDIAN(Activity[Residents])

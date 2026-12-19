@@ -1,0 +1,138 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Mean diabetes' = AVERAGE(Activity[Diabetes])
+		formatString: 0.00%
+		lineageTag: ecbd6696-c58c-5a52-ab94-b9ccbd746d29
+
+	measure 'Mean obesity' = AVERAGE(Activity[Obesity])
+		formatString: 0.00%
+		lineageTag: 931e8a3a-7324-5276-9ec0-a31f314fc370
+
+	measure 'Mean hypertension' = AVERAGE(Activity[Hypertension])
+		formatString: 0.00%
+		lineageTag: 5e1c27b6-c40f-50c7-b929-28a065b09585
+
+	measure 'Mean inactivity' = AVERAGE(Activity[Inactivity])
+		formatString: 0.00%
+		lineageTag: 1a7c5800-f6be-56cd-82f8-333fb67d0d8a
+
+	measure 'Counties' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: 74727767-9d43-5a27-8aee-ee03b8fdee8d
+
+	measure 'Resident count' = SUM(Activity[Residents])
+		formatString: #,0
+		lineageTag: c48698ed-84f5-5724-899b-aff0cef72d35
+
+	measure 'Median diabetes' = MEDIAN(Activity[Diabetes])
+		formatString: 0.00%
+		lineageTag: be4529a3-260f-5058-883d-bc502e69d826
+
+	measure 'Mean interval width' = AVERAGE(Activity[Width])
+		formatString: 0.00%
+		lineageTag: 5eb0683e-9f00-57ec-9949-359ac534b7dd
+
+	measure 'States and DC' = DISTINCTCOUNT(Activity[State])
+		formatString: #,0
+		lineageTag: a00faf6c-76ec-5aa5-b282-a1a4119438eb
+
+	measure 'Lowest diabetes' = MIN(Activity[Diabetes])
+		formatString: 0.00%
+		lineageTag: 12bd53ac-26eb-5d87-99a1-d3ba16db1e8e
+
+	measure 'Highest diabetes' = MAX(Activity[Diabetes])
+		formatString: 0.00%
+		lineageTag: 9189df62-8831-5d5e-9cce-2e0e20f99ce8
+
+	measure 'Median population' = MEDIAN(Activity[Residents])
+		formatString: #,0
+		lineageTag: 80c0328a-e9e2-5859-b39d-68441a599e4a
+
+	column 'FIPS'
+		dataType: string
+		lineageTag: 953f6357-e1e3-5c2e-bbf1-f30f84877bb1
+		summarizeBy: none
+		sourceColumn: FIPS
+
+	column 'State'
+		dataType: string
+		lineageTag: 27446767-7eb1-5a8d-a648-f8e1e7a830af
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'Size'
+		dataType: string
+		lineageTag: bdfcaf00-8cf4-53a3-80df-61b67aa63b1e
+		summarizeBy: none
+		sourceColumn: Size
+
+	column 'Region'
+		dataType: string
+		lineageTag: fbf2589c-efff-51ec-a7e2-2a9458638795
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'County'
+		dataType: string
+		lineageTag: b679611c-b7c5-526b-a479-e2a5fac13faa
+		summarizeBy: none
+		sourceColumn: County
+
+	column 'Diabetes'
+		dataType: double
+		lineageTag: f8411bb6-9235-5a35-88c5-7e1c962fbb6b
+		summarizeBy: none
+		sourceColumn: Diabetes
+
+	column 'Obesity'
+		dataType: double
+		lineageTag: 56d48ce0-3a23-529d-bddd-5cb7d95cca46
+		summarizeBy: none
+		sourceColumn: Obesity
+
+	column 'Hypertension'
+		dataType: double
+		lineageTag: fe3f28cb-a7e8-5fee-9dc6-60ff259d0161
+		summarizeBy: none
+		sourceColumn: Hypertension
+
+	column 'Inactivity'
+		dataType: double
+		lineageTag: a77142bd-19b5-593f-be13-689ded1c5d7b
+		summarizeBy: none
+		sourceColumn: Inactivity
+
+	column 'Residents'
+		dataType: int64
+		lineageTag: b7da54cc-6447-5179-be2f-7ddfb19d1084
+		summarizeBy: none
+		sourceColumn: Residents
+
+	column 'Lower'
+		dataType: double
+		lineageTag: d18ca4ee-a309-5f5c-9030-de8f591fc522
+		summarizeBy: none
+		sourceColumn: Lower
+
+	column 'Upper'
+		dataType: double
+		lineageTag: 70dda16f-61c5-5d8f-a3cc-bc5b3d8b021b
+		summarizeBy: none
+		sourceColumn: Upper
+
+	column 'Width'
+		dataType: double
+		lineageTag: a49ba56d-98c5-50cb-9fac-c9f40e3d8b17
+		summarizeBy: none
+		sourceColumn: Width
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\county-health-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"FIPS", type text}, {"State", type text}, {"Size", type text}, {"Region", type text}, {"County", type text}, {"Diabetes", type number}, {"Obesity", type number}, {"Hypertension", type number}, {"Inactivity", type number}, {"Residents", Int64.Type}, {"Lower", type number}, {"Upper", type number}, {"Width", type number}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,11 @@
+relationship 4b45ec76-1b02-50ce-b885-d3d75f445a61
+	fromColumn: Activity.'Region'
+	toColumn: Axis1.'Region'
+
+relationship fc5bd4dc-ee6b-5e35-9ce7-2bcb27c3c842
+	fromColumn: Activity.'Size'
+	toColumn: Axis2.'Size'
+
+relationship b4ceaa13-e41a-551b-b65d-7a7a2f75f3b1
+	fromColumn: Activity.'State'
+	toColumn: Axis3.'State'

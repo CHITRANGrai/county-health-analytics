@@ -1,0 +1,70 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Mean diabetes], \"m1\", [Mean obesity], \"m2\", [Mean hypertension], \"m3\", [Mean inactivity], \"m4\", [Counties], \"m5\", [Resident count], \"m6\", [Median diabetes], \"m7\", [Mean interval width], \"m8\", [States and DC], \"m9\", [Lowest diabetes], \"m10\", [Highest diabetes], \"m11\", [Median population]))",
+    "expected": [
+      0.11168200270635997,
+      0.37627266576454665,
+      0.33537483085250336,
+      0.27018843031123135,
+      2956.0,
+      317427015.0,
+      0.107,
+      0.03242050067658999,
+      49.0,
+      0.06,
+      0.23800000000000002,
+      25799.5
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Mean diabetes], \"m1\", [Mean obesity], \"m2\", [Mean hypertension], \"m3\", [Mean inactivity], \"m4\", [Counties], \"m5\", [Resident count], \"m6\", [Median diabetes], \"m7\", [Mean interval width], \"m8\", [States and DC], \"m9\", [Lowest diabetes], \"m10\", [Highest diabetes], \"m11\", [Median population]), Axis1[Region] = \"South\")",
+    "expected": [
+      0.12661644888547272,
+      0.3916049192928517,
+      0.3686548808608763,
+      0.2982574942352037,
+      1301.0,
+      125599093.0,
+      0.124,
+      0.03547886241352806,
+      16.0,
+      0.078,
+      0.215,
+      27593.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Mean diabetes], \"m1\", [Mean obesity], \"m2\", [Mean hypertension], \"m3\", [Mean inactivity], \"m4\", [Counties], \"m5\", [Resident count], \"m6\", [Median diabetes], \"m7\", [Mean interval width], \"m8\", [States and DC], \"m9\", [Lowest diabetes], \"m10\", [Highest diabetes], \"m11\", [Median population]), Axis2[Size] = \"Under 25k\")",
+    "expected": [
+      0.11489466389466389,
+      0.38701593901593895,
+      0.34047470547470543,
+      0.28302772002772003,
+      1443.0,
+      16012934.0,
+      0.109,
+      0.03351628551628552,
+      43.0,
+      0.064,
+      0.23800000000000002,
+      10114.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Mean diabetes], \"m1\", [Mean obesity], \"m2\", [Mean hypertension], \"m3\", [Mean inactivity], \"m4\", [Counties], \"m5\", [Resident count], \"m6\", [Median diabetes], \"m7\", [Mean interval width], \"m8\", [States and DC], \"m9\", [Lowest diabetes], \"m10\", [Highest diabetes], \"m11\", [Median population]), Axis3[State] = \"TX\")",
+    "expected": [
+      0.1258695652173913,
+      0.37739130434782603,
+      0.33556916996047426,
+      0.3022924901185771,
+      253.0,
+      30503258.0,
+      0.122,
+      0.03406324110671937,
+      1.0,
+      0.087,
+      0.215,
+      18996.0
+    ]
+  }
+]
